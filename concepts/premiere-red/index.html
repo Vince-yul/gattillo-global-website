@@ -374,37 +374,36 @@
   #vision .gg-watermark { right: clamp(-6vw, 2vw, 6vw); top: 50%; transform: translateY(-50%); }
   #contact .gg-watermark { left: clamp(-8vw, -2vw, 4vw); bottom: -8%; height: 70vh; }
 
-  /* ---------- Who We Are: founder ---------- */
-  .founder { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(56px, 7.5vw, 140px); align-items: start; }
-  .founder-photo {
-    position: relative; border: 1px solid var(--hairline); border-radius: 4px; overflow: hidden;
-    aspect-ratio: 2 / 3;
+  /* ---------- Who We Are: team track record ---------- */
+  .stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
   }
-  .founder-photo img {
-    width: 100%; height: 100%; object-fit: cover; display: block;
+  .stat { padding: clamp(36px, 4.2vw, 58px) clamp(20px, 2.6vw, 40px) clamp(36px, 4.2vw, 58px) 0; }
+  .stat + .stat { border-left: 1px solid var(--hairline); padding-left: clamp(20px, 2.6vw, 40px); }
+  .stat .s-num {
+    font-family: var(--display); font-weight: 900;
+    font-size: clamp(40px, 5vw, 72px); line-height: 1; letter-spacing: -0.03em; color: var(--bone);
   }
-  .founder-photo::after {
-    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 55%;
-    background: linear-gradient(to top, rgba(14,12,10,0.55), transparent);
-    pointer-events: none;
+  .stat .s-num .dot { color: var(--red); }
+  .stat .s-label {
+    font-size: clamp(16px, 1.25vw, 16.5px); line-height: 1.55; color: var(--bone-dim);
+    max-width: 260px; margin-top: 16px;
   }
-  .founder-name {
-    font-family: var(--display); font-weight: 700;
-    font-size: clamp(28px, 3.1vw, 40px); letter-spacing: -0.015em; line-height: 1.1;
+  .xp {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    column-gap: clamp(44px, 5.5vw, 80px); margin-top: clamp(56px, 6.5vw, 92px);
   }
-  .founder-role {
+  .xp-item { padding: clamp(30px, 3.4vw, 46px) 0; border-top: 1px solid var(--hairline); }
+  .xp-item .e-meta {
     font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--red); margin-top: 12px;
+    color: var(--red); margin-bottom: 12px;
   }
-  .founder-bio p {
-    font-size: clamp(16px, 1.25vw, 17px); line-height: 1.7; color: var(--bone-dim);
-    max-width: 560px; margin-top: 22px;
+  .xp-item h3 {
+    font-family: var(--display); font-weight: 700;
+    font-size: clamp(21px, 2.1vw, 27px); letter-spacing: -0.015em; line-height: 1.15; margin-bottom: 12px;
   }
-  .founder-bio p:first-of-type { margin-top: 28px; }
-  @media (max-width: 1080px) {
-    .founder { grid-template-columns: 1fr; }
-    .founder-photo { max-width: 340px; }
-  }
+  .xp-item p { font-size: clamp(16px, 1.25vw, 16.5px); line-height: 1.68; color: var(--bone-dim); max-width: 520px; }
 
   /* ---------- Contact ---------- */
   #contact { padding: clamp(110px, 13vw, 176px) 0 clamp(56px, 7vw, 90px); position: relative; overflow: hidden; background: var(--stage-deep); }
@@ -450,6 +449,7 @@
     .gates::before { top: 5px; bottom: 5px; left: 5px; right: auto; width: 1px; height: auto; }
     .gate { padding-top: 0; padding-left: 36px; }
     .gate::before { top: 4px; }
+    .xp { grid-template-columns: 1fr; }
     footer { flex-direction: column; text-align: center; }
   }
   @media (max-width: 640px) {
@@ -460,6 +460,9 @@
     #ticker .set span { font-size: 12px; padding: 0 18px; }
     .row { grid-template-columns: 1fr; gap: 14px; }
     .row .body { grid-column: 1; }
+    .stats { grid-template-columns: 1fr; }
+    .stat { padding: 32px 0; }
+    .stat + .stat { border-left: none; border-top: 1px solid var(--hairline); padding-left: 0; }
   }
   html.no-js .rv, html.no-js .hero-sub, html.no-js .hero-ctas, html.no-js .hero-kicker, html.no-js .h1, html.no-js .hero-logo { opacity: 1; transform: none; }
   html.no-js #hero .glow { opacity: 1; }
@@ -695,18 +698,43 @@
   <div class="wrap">
     <div class="sec-head">
       <div class="kicker rv" data-i18n="about.kicker">Who We Are</div>
-      <h2 class="h2 rv rv-d1" data-i18n="about.h2">The name behind the name.</h2>
+      <h2 class="h2 rv rv-d1" data-i18n="about.h2">We've worked every side of the floor.</h2>
+      <p class="sec-intro rv rv-d2" data-i18n="about.intro">Gattillo Global is led by a team with decades of experience in themed entertainment and amusement, across every part of the business: building it, running it, and paying for it. When you buy a game or an attraction from us, you're dealing with people who know what it takes to make it earn.</p>
     </div>
-    <div class="founder">
-      <div class="founder-photo rv">
-        <img src="img/tony-gattillo.jpg" alt="Tony Gattillo, Founder &amp; CEO of Gattillo Global" width="1332" height="1998" loading="lazy">
+    <div class="stats">
+      <div class="stat rv">
+        <div class="s-num" data-i18n="about.s1.num">Decades</div>
+        <p class="s-label" data-i18n="about.s1.label">of experience in themed entertainment and amusement</p>
       </div>
-      <div class="founder-bio rv rv-d1">
-        <h3 class="founder-name">Tony Gattillo</h3>
-        <div class="founder-role" data-i18n="about.role">The Founder Behind The Network</div>
-        <p data-i18n="about.p1">For more than 28 years, Tony Gattillo has been helping grow the amusement industry by building lasting relationships, opening new markets, and delivering innovative entertainment solutions.</p>
-        <p data-i18n="about.p2">As the founder of Gattillo Global, Tony represents some of the world's leading amusement brands while launching his own line of original coin-operated games and attractions. His mission is simple: create products people love to play and help distributors and operators build more profitable entertainment destinations.</p>
-        <p data-i18n="about.p3">With a global network, decades of experience, and a passion for innovation, Tony is committed to powering the next generation of entertainment.</p>
+      <div class="stat rv rv-d1">
+        <div class="s-num" data-i18n="about.s2.num">$500M<span class="dot">+</span></div>
+        <p class="s-label" data-i18n="about.s2.label">in projects our team has been responsible for</p>
+      </div>
+      <div class="stat rv rv-d2">
+        <div class="s-num" data-i18n="about.s3.num">5</div>
+        <p class="s-label" data-i18n="about.s3.label">continents where our team has delivered products</p>
+      </div>
+    </div>
+    <div class="xp">
+      <div class="xp-item rv">
+        <div class="e-meta" data-i18n="about.x1.meta">Consulting &amp; Contracting</div>
+        <h3 data-i18n="about.x1.h3">We've built it.</h3>
+        <p data-i18n="about.x1.p">Our team has led consulting and contracting firms in themed entertainment. We know how a game or attraction gets specified, built, shipped, and installed, and where projects tend to go wrong.</p>
+      </div>
+      <div class="xp-item rv rv-d1">
+        <div class="e-meta" data-i18n="about.x2.meta">Operations</div>
+        <h3 data-i18n="about.x2.h3">We've run it.</h3>
+        <p data-i18n="about.x2.p">We've worked the operator's side of the floor, so we judge every product by what it earns, how it holds up, and how easily it's serviced, not by how it looks in a catalogue.</p>
+      </div>
+      <div class="xp-item rv">
+        <div class="e-meta" data-i18n="about.x3.meta">International Offices</div>
+        <h3 data-i18n="about.x3.h3">We've been on the ground.</h3>
+        <p data-i18n="about.x3.p">We've opened and led offices in several countries, including Canada, the United States, the United Arab Emirates, and Singapore. Cross-border shipping, local regulations, and time zones are part of the job, not a surprise.</p>
+      </div>
+      <div class="xp-item rv rv-d1">
+        <div class="e-meta" data-i18n="about.x4.meta">Real Estate &amp; Capital</div>
+        <h3 data-i18n="about.x4.h3">We've financed it.</h3>
+        <p data-i18n="about.x4.p">Our experience extends to real estate, financing, and the capitalization of entertainment projects. We understand the business case behind every purchase, which is why flexible financing is built into what we offer.</p>
       </div>
     </div>
   </div>
@@ -942,11 +970,26 @@
       'vision.kicker': `The Vision`,
       'vision.statement': `We're not chasing a single hit. We're building the network that makes them. The right IP, the right operators, and the right partners, brought together until the floor's next <span class="accent">unmistakable hit</span> has the Gattillo Global name behind it.`,
       'about.kicker': `Who We Are`,
-      'about.h2': `The name behind the name.`,
-      'about.role': `The Founder Behind The Network`,
-      'about.p1': `For more than 28 years, Tony Gattillo has been helping grow the amusement industry by building lasting relationships, opening new markets, and delivering innovative entertainment solutions.`,
-      'about.p2': `As the founder of Gattillo Global, Tony represents some of the world's leading amusement brands while launching his own line of original coin-operated games and attractions. His mission is simple: create products people love to play and help distributors and operators build more profitable entertainment destinations.`,
-      'about.p3': `With a global network, decades of experience, and a passion for innovation, Tony is committed to powering the next generation of entertainment.`,
+      'about.h2': `We've worked every side of the floor.`,
+      'about.intro': `Gattillo Global is led by a team with decades of experience in themed entertainment and amusement, across every part of the business: building it, running it, and paying for it. When you buy a game or an attraction from us, you're dealing with people who know what it takes to make it earn.`,
+      'about.s1.num': `Decades`,
+      'about.s1.label': `of experience in themed entertainment and amusement`,
+      'about.s2.num': `$500M<span class="dot">+</span>`,
+      'about.s2.label': `in projects our team has been responsible for`,
+      'about.s3.num': `5`,
+      'about.s3.label': `continents where our team has delivered products`,
+      'about.x1.meta': `Consulting &amp; Contracting`,
+      'about.x1.h3': `We've built it.`,
+      'about.x1.p': `Our team has led consulting and contracting firms in themed entertainment. We know how a game or attraction gets specified, built, shipped, and installed, and where projects tend to go wrong.`,
+      'about.x2.meta': `Operations`,
+      'about.x2.h3': `We've run it.`,
+      'about.x2.p': `We've worked the operator's side of the floor, so we judge every product by what it earns, how it holds up, and how easily it's serviced, not by how it looks in a catalogue.`,
+      'about.x3.meta': `International Offices`,
+      'about.x3.h3': `We've been on the ground.`,
+      'about.x3.p': `We've opened and led offices in several countries, including Canada, the United States, the United Arab Emirates, and Singapore. Cross-border shipping, local regulations, and time zones are part of the job, not a surprise.`,
+      'about.x4.meta': `Real Estate &amp; Capital`,
+      'about.x4.h3': `We've financed it.`,
+      'about.x4.p': `Our experience extends to real estate, financing, and the capitalization of entertainment projects. We understand the business case behind every purchase, which is why flexible financing is built into what we offer.`,
       'contact.title': `Let's talk<span class="dot">.</span>`,
       'contact.sub': `Building something for the floor? We're always glad to hear from operators, distributors, manufacturers, and IP holders who hold the same standard we do.`,
       'contact.cta': `Get in touch`
@@ -1013,11 +1056,26 @@
       'vision.kicker': `愿景`,
       'vision.statement': `我们追求的不是一次性的爆款，而是打造能持续孕育爆款的网络。正确的知识产权、正确的运营商与正确的合作伙伴汇聚一堂，直到市场上出现下一个<span class="accent">令人无法忽视的爆款</span>——而它的背后，写着 Gattillo Global 的名字。`,
       'about.kicker': `关于我们`,
-      'about.h2': `名字背后的名字。`,
-      'about.role': `网络背后的创始人`,
-      'about.p1': `28 多年来，Tony Gattillo 始终致力于推动娱乐行业的发展——通过建立长久的合作关系、开拓新市场，以及提供创新的娱乐解决方案。`,
-      'about.p2': `作为 Gattillo Global 的创始人，Tony 代表着一些全球顶尖的娱乐品牌，同时也推出了自己原创的投币式游戏与娱乐设施系列。他的使命很简单：打造玩家真心喜爱的产品，并帮助经销商与运营商打造盈利能力更强的娱乐场所。`,
-      'about.p3': `凭借全球化的网络、数十年的行业经验，以及对创新的热情，Tony 致力于驱动下一代娱乐产业的发展。`,
+      'about.h2': `娱乐行业的每一个环节，我们都亲身经历过。`,
+      'about.intro': `Gattillo Global 由一支在主题娱乐与游艺行业拥有数十年经验的团队领导，经验涵盖业务的每一个环节：建造、运营与融资。当您向我们采购游戏机或娱乐设施时，您面对的是真正懂得如何让设备盈利的人。`,
+      'about.s1.num': `数十年`,
+      'about.s1.label': `主题娱乐与游艺行业经验`,
+      'about.s2.num': `5亿<span class="dot">+</span>`,
+      'about.s2.label': `美元——团队负责过的项目总额`,
+      'about.s3.num': `5`,
+      'about.s3.label': `团队交付产品所覆盖的大洲`,
+      'about.x1.meta': `咨询与工程承包`,
+      'about.x1.h3': `我们建造过。`,
+      'about.x1.p': `我们的团队曾领导主题娱乐领域的咨询与工程承包公司。我们清楚一台游戏机或一项娱乐设施如何完成规格制定、生产、运输与安装，也清楚项目最容易在哪些环节出问题。`,
+      'about.x2.meta': `运营`,
+      'about.x2.h3': `我们运营过。`,
+      'about.x2.p': `我们站在过运营商的一边，因此我们评判每一款产品的标准是它能赚多少、是否耐用、维护是否方便，而不是它在产品目录里看起来如何。`,
+      'about.x3.meta': `国际办公室`,
+      'about.x3.h3': `我们深入过当地。`,
+      'about.x3.p': `我们曾在多个国家开设并领导办公室，包括加拿大、美国、阿联酋和新加坡。跨境运输、当地法规与时差，都是我们的日常工作，而非意外。`,
+      'about.x4.meta': `房地产与资本`,
+      'about.x4.h3': `我们融资过。`,
+      'about.x4.p': `我们的经验延伸至房地产、融资以及娱乐项目的资本运作。我们理解每一笔采购背后的商业逻辑，这也是我们将灵活融资方案纳入服务的原因。`,
       'contact.title': `让我们聊聊<span class="dot">。</span>`,
       'contact.sub': `正在为场地打造新项目？我们始终欢迎与我们秉持同样标准的运营商、经销商、制造商以及版权方进行交流。`,
       'contact.cta': `联系我们`
@@ -1084,11 +1142,26 @@
       'vision.kicker': `La vision`,
       'vision.statement': `Nous ne courons pas après un succès isolé. Nous construisons le réseau qui les produit. Les bonnes licences, les bons exploitants et les bons partenaires, réunis jusqu'à ce que le prochain <span class="accent">succès incontournable</span> du secteur porte le nom Gattillo Global.`,
       'about.kicker': `Qui nous sommes`,
-      'about.h2': `Le nom derrière le nom.`,
-      'about.role': `Le fondateur derrière le réseau`,
-      'about.p1': `Depuis plus de 28 ans, Tony Gattillo contribue à faire grandir l'industrie du divertissement en bâtissant des relations durables, en ouvrant de nouveaux marchés et en proposant des solutions de divertissement innovantes.`,
-      'about.p2': `En tant que fondateur de Gattillo Global, Tony représente certaines des plus grandes marques de divertissement au monde, tout en lançant sa propre gamme de jeux et attractions à pièces originaux. Sa mission est simple : créer des produits que les joueurs adorent et aider distributeurs et exploitants à bâtir des espaces de divertissement plus rentables.`,
-      'about.p3': `Fort d'un réseau mondial, de décennies d'expérience et d'une passion pour l'innovation, Tony s'engage à propulser la prochaine génération du divertissement.`,
+      'about.h2': `Nous avons connu chaque côté du métier.`,
+      'about.intro': `Gattillo Global est dirigé par une équipe forte de plusieurs décennies d'expérience dans le divertissement thématique et les loisirs, dans tous les aspects du métier : construire, exploiter et financer. Quand vous achetez un jeu ou une attraction chez nous, vous traitez avec des gens qui savent ce qu'il faut pour le rendre rentable.`,
+      'about.s1.num': `Des décennies`,
+      'about.s1.label': `d'expérience dans le divertissement thématique et les loisirs`,
+      'about.s2.num': `500&nbsp;M$<span class="dot">+</span>`,
+      'about.s2.label': `de projets sous la responsabilité de notre équipe`,
+      'about.s3.num': `5`,
+      'about.s3.label': `continents où notre équipe a livré des produits`,
+      'about.x1.meta': `Conseil &amp; entreprise générale`,
+      'about.x1.h3': `Nous l'avons construit.`,
+      'about.x1.p': `Notre équipe a dirigé des firmes de conseil et d'entreprise générale dans le divertissement thématique. Nous savons comment un jeu ou une attraction est spécifié, fabriqué, expédié et installé, et où les projets dérapent le plus souvent.`,
+      'about.x2.meta': `Exploitation`,
+      'about.x2.h3': `Nous l'avons exploité.`,
+      'about.x2.p': `Nous avons travaillé du côté de l'exploitant. Nous jugeons donc chaque produit à ce qu'il rapporte, à sa durabilité et à sa facilité d'entretien, pas à son allure dans un catalogue.`,
+      'about.x3.meta': `Bureaux internationaux`,
+      'about.x3.h3': `Nous avons été sur le terrain.`,
+      'about.x3.p': `Nous avons ouvert et dirigé des bureaux dans plusieurs pays, dont le Canada, les États-Unis, les Émirats arabes unis et Singapour. L'expédition transfrontalière, les réglementations locales et les fuseaux horaires font partie du métier, pas des surprises.`,
+      'about.x4.meta': `Immobilier &amp; capital`,
+      'about.x4.h3': `Nous l'avons financé.`,
+      'about.x4.p': `Notre expérience s'étend à l'immobilier, au financement et à la capitalisation de projets de divertissement. Nous comprenons la logique d'affaires derrière chaque achat, et c'est pourquoi un financement flexible fait partie de notre offre.`,
       'contact.title': `Parlons-en<span class="dot">.</span>`,
       'contact.sub': `Vous préparez un projet pour votre espace ? Nous sommes toujours heureux d'échanger avec des exploitants, distributeurs, fabricants et ayants droit qui partagent notre exigence.`,
       'contact.cta': `Nous contacter`
