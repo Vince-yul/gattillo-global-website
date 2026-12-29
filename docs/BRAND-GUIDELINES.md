@@ -22,14 +22,14 @@ Don't default to stacking all three on every page — that reads as a sales broc
 
 The GG symbol is the actual overlapping-G monogram from the master logo (`Business-Docs/LOGOs/GattilloGlobal_logo_transparency.png`) — not a placeholder or a stylized initial. It was cropped from the real transparent source (`Business-Docs/LOGOs/email-signatures/gattillo-logo-black-transparent-full.png`, the one file in the logo folder with genuine alpha transparency) at the natural gap between the icon and the "GATTILLO" wordmark, then recolored per background:
 
-- `concepts/premiere-red/img/gg-icon-bone.png` (+ a copy at repo-root `assets/`) — bone/cream (`#EDE6D8`), for the site's dark backgrounds. Used in headers, the mobile menu, and as the small/oversized decorative device.
+- `concepts/premiere-red/img/gg-icon-bone.png` (+ a copy at repo-root `assets/`) — light grey (`#EFEFF0`; replaced the former Bone `#EDE6D8` on 2026-12-29, file names kept), for the site's dark backgrounds. Used in headers, the mobile menu, and as the small/oversized decorative device.
 - `concepts/premiere-red/img/gg-icon-black.png` (+ a copy at repo-root `assets/`) — original black, kept spare for any future light-background use.
 
 Don't recreate the mark as CSS text/shape (e.g. a colored box with "GG" letters) — always reference these image assets so it stays the real logo geometry.
 
 ## The full lockup asset
 
-`concepts/premiere-red/img/gattillo-full-lockup-bone.png` — the whole master logo (GG + wordmark + tagline), cropped to its content bounding box from the same transparent source as the GG icon. Icon and wordmark pixels are recolored to bone `#EDE6D8`; the tagline and its underline swoosh keep the master logo's red, snapped to the site's `--red: #E8492F` for consistency. This is the only asset used for the hero and footer — don't substitute a live-text recreation of the tagline next to it (that was an earlier, since-reverted approach: a `.f-tagline` text element styled red/bold/underline was tried first and replaced by the real lockup image once it became clear the review wanted the actual graphic, not an approximation).
+`concepts/premiere-red/img/gattillo-full-lockup-bone.png` — the whole master logo (GG + wordmark + tagline), cropped to its content bounding box from the same transparent source as the GG icon. Icon and wordmark pixels are recolored to light grey `#EFEFF0`; the tagline and its underline swoosh keep the master logo's red, snapped to the site's `--red: #F8060B` for consistency. This is the only asset used for the hero and footer — don't substitute a live-text recreation of the tagline next to it (that was an earlier, since-reverted approach: a `.f-tagline` text element styled red/bold/underline was tried first and replaced by the real lockup image once it became clear the review wanted the actual graphic, not an approximation).
 
 ## Deployment note — why assets live inside `concepts/premiere-red/`
 

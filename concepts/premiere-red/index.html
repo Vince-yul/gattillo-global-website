@@ -9,7 +9,7 @@
 <meta property="og:title" content="Gattillo Global | We Power Entertainment">
 <meta property="og:description" content="Games, attractions and licensed IP. Proven operators, deals structured to last.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230E0C0A'/><text x='50' y='73' font-family='Arial Black' font-size='62' font-weight='900' text-anchor='middle' fill='%23E8492F'>G</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230E0C0A'/><text x='50' y='73' font-family='Arial Black' font-size='62' font-weight='900' text-anchor='middle' fill='%23F8060B'>G</text></svg>">
 <style>
   @font-face { font-family: 'Satoshi'; src: url('fonts/satoshi-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
   @font-face { font-family: 'Satoshi'; src: url('fonts/satoshi-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
@@ -21,13 +21,13 @@
     --stage: #0E0C0A;
     --stage-deep: #0A0908;
     --panel: #14110E;
-    --hairline: rgba(237,230,216,0.12);
-    --bone: #EDE6D8;
-    --bone-dim: rgba(237,230,216,0.6);
-    --bone-faint: rgba(237,230,216,0.34);
-    --bone-meta: rgba(237,230,216,0.55);
-    --red: #E8492F;
-    --red-hot: #FF6B4A;
+    --hairline: rgba(239,239,240,0.12);
+    --bone: #EFEFF0;
+    --bone-dim: rgba(239,239,240,0.6);
+    --bone-faint: rgba(239,239,240,0.34);
+    --bone-meta: rgba(239,239,240,0.55);
+    --red: #F8060B;
+    --red-hot: #F8060B;
     --display: 'Satoshi', 'Helvetica Neue', sans-serif;
     --body: 'General Sans', 'Helvetica Neue', sans-serif;
   }
@@ -109,7 +109,7 @@
   #nav .links a:not(.cta):hover::after { width: 100%; }
   .cta {
     display: inline-flex; align-items: center; gap: 10px;
-    border: 1px solid rgba(237,230,216,0.28); color: var(--bone);
+    border: 1px solid rgba(239,239,240,0.28); color: var(--bone);
     font-weight: 500; font-size: 13.5px; letter-spacing: 0.02em;
     padding: 11px 24px; border-radius: 100px;
     position: relative; overflow: hidden; isolation: isolate;
@@ -124,7 +124,7 @@
   .cta:hover::before { transform: translateY(0); }
   .lang-toggle {
     display: inline-flex; align-items: center; gap: 7px;
-    background: none; border: 1px solid rgba(237,230,216,0.28); border-radius: 100px;
+    background: none; border: 1px solid rgba(239,239,240,0.28); border-radius: 100px;
     padding: 9px 16px; cursor: pointer; font-family: var(--body);
     font-size: 12px; font-weight: 600; letter-spacing: 0.03em; color: var(--bone-faint);
     transition: border-color 0.3s;
@@ -185,7 +185,7 @@
   #hero .glow {
     position: absolute; left: 50%; bottom: -36vh; transform: translateX(-50%);
     width: 150vw; height: 70vh; pointer-events: none;
-    background: radial-gradient(ellipse at center, rgba(232,73,47,0.13), rgba(232,73,47,0.04) 45%, transparent 68%);
+    background: radial-gradient(ellipse at center, rgba(248,6,11,0.13), rgba(248,6,11,0.04) 45%, transparent 68%);
     opacity: 0; transition: opacity 1.6s ease 0.2s;
   }
   body.loaded #hero .glow { opacity: 1; }
@@ -234,7 +234,7 @@
   .btn-red:hover svg { transform: translate(2px,-2px); }
   .link-under {
     font-weight: 500; font-size: 15px; color: var(--bone);
-    border-bottom: 1px solid rgba(237,230,216,0.4); padding-bottom: 4px;
+    border-bottom: 1px solid rgba(239,239,240,0.4); padding-bottom: 4px;
     transition: color 0.25s, border-color 0.25s;
   }
   .link-under:hover { color: var(--red); border-color: var(--red); }
@@ -303,7 +303,7 @@
     border-bottom: 1px solid var(--hairline); position: relative;
     transition: background 0.35s;
   }
-  .row:hover { background: rgba(237,230,216,0.02); }
+  .row:hover { background: rgba(239,239,240,0.02); }
   .row .num {
     font-family: var(--display); font-weight: 900;
     font-size: clamp(32px, 3.4vw, 50px); line-height: 1; letter-spacing: -0.02em;
@@ -332,10 +332,10 @@
   .gate { position: relative; padding-top: 40px; }
   .gate::before {
     content: ''; position: absolute; top: 0; left: 0; width: 11px; height: 11px;
-    border-radius: 50%; background: rgba(237,230,216,0.14);
+    border-radius: 50%; background: rgba(239,239,240,0.14);
     transition: background 0.5s, box-shadow 0.5s;
   }
-  .gate.in::before { background: var(--red); box-shadow: 0 0 16px rgba(232,73,47,0.8); }
+  .gate.in::before { background: var(--red); box-shadow: 0 0 16px rgba(248,6,11,0.8); }
   .gate .g-label {
     font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
     color: var(--red); margin-bottom: 16px;
@@ -351,11 +351,11 @@
   #vision .glow {
     position: absolute; left: 50%; top: -30vh; transform: translateX(-50%);
     width: 130vw; height: 65vh; pointer-events: none;
-    background: radial-gradient(ellipse at center, rgba(232,73,47,0.1), transparent 65%);
+    background: radial-gradient(ellipse at center, rgba(248,6,11,0.1), transparent 65%);
   }
   .v-bulbs { display: flex; gap: 14px; margin-bottom: 40px; }
-  .v-bulbs i { width: 6px; height: 6px; border-radius: 50%; background: rgba(237,230,216,0.12); transition: background 0.4s, box-shadow 0.4s; }
-  #vision.in .v-bulbs i { background: var(--red); box-shadow: 0 0 12px rgba(232,73,47,0.85); }
+  .v-bulbs i { width: 6px; height: 6px; border-radius: 50%; background: rgba(239,239,240,0.12); transition: background 0.4s, box-shadow 0.4s; }
+  #vision.in .v-bulbs i { background: var(--red); box-shadow: 0 0 12px rgba(248,6,11,0.85); }
   #vision.in .v-bulbs i:nth-child(1) { transition-delay: 0.1s; } #vision.in .v-bulbs i:nth-child(2) { transition-delay: 0.22s; }
   #vision.in .v-bulbs i:nth-child(3) { transition-delay: 0.34s; } #vision.in .v-bulbs i:nth-child(4) { transition-delay: 0.46s; }
   #vision.in .v-bulbs i:nth-child(5) { transition-delay: 0.58s; }
@@ -490,10 +490,10 @@
   #loader.flash span { opacity: 1; animation: loaderFlash 0.9s ease-out; }
   #loader.out { opacity: 0; visibility: hidden; }
   @keyframes loaderFlash {
-    0% { opacity: 0; text-shadow: 0 0 0 rgba(232,73,47,0); }
-    22% { opacity: 1; text-shadow: 0 0 44px rgba(232,73,47,0.9), 0 0 90px rgba(232,73,47,0.45); }
-    50% { text-shadow: 0 0 0 rgba(232,73,47,0); }
-    100% { opacity: 1; text-shadow: 0 0 0 rgba(232,73,47,0); }
+    0% { opacity: 0; text-shadow: 0 0 0 rgba(248,6,11,0); }
+    22% { opacity: 1; text-shadow: 0 0 44px rgba(248,6,11,0.9), 0 0 90px rgba(248,6,11,0.45); }
+    50% { text-shadow: 0 0 0 rgba(248,6,11,0); }
+    100% { opacity: 1; text-shadow: 0 0 0 rgba(248,6,11,0); }
   }
   /* Tagline, then a full-screen "Coming in 2027" that shrinks to the top while the three games play */
   #loader { --small: 0.55; overflow: hidden; }
@@ -535,6 +535,25 @@
   @media (prefers-reduced-motion: reduce) {
     #loader span { animation: none !important; opacity: 1; }
   }
+  /* Menu: keep every label on one line; use the burger when they no longer fit */
+  #nav .links a, #nav .wordmark { white-space: nowrap; flex-shrink: 0; }
+  #nav .links .lang-toggle { flex-shrink: 0; }
+  @media (max-width: 1240px) { #nav .links { gap: 20px; } }
+  @media (max-width: 1149px) {
+    #nav .links { display: none; }
+    #burger { display: block; }
+  }
+  @media (max-width: 1319px) {
+    html[lang="fr"] #nav .links { display: none; }
+    html[lang="fr"] #burger { display: block; }
+  }
+  #nav .links a[aria-current="page"] { color: var(--bone); }
+  #nav .links a[aria-current="page"]::after { width: 100%; }
+  footer .fnav { flex-wrap: wrap; }
+  @media (max-width: 900px) { footer .fnav { justify-content: center; } }
+  @media (max-height: 760px) {
+    #mobileMenu a { font-size: clamp(22px, 4.2vh, 32px); padding: 9px 0; }
+  }
 </style>
 </head>
 <body>
@@ -542,7 +561,7 @@
 <div id="loader" aria-hidden="true"><span>We power entertainment<span class="dot">.</span></span>
   <div class="coming" data-i18n="intro.coming">Coming in <b>2027</b></div>
   <figure style="--halo: rgba(60,90,200,0.55)"><img src="img/games/british-bulldog.webp" alt=""><figcaption>British Bulldog</figcaption></figure>
-  <figure style="--halo: rgba(232,73,47,0.5)"><img src="img/games/champion-cut.webp" alt=""><figcaption>Champion Cut</figcaption></figure>
+  <figure style="--halo: rgba(248,6,11,0.5)"><img src="img/games/champion-cut.webp" alt=""><figcaption>Champion Cut</figcaption></figure>
   <figure style="--halo: rgba(230,140,50,0.45)"><img src="img/games/world-champion-soccer.webp" alt=""><figcaption>World Champion Soccer</figcaption></figure>
 </div>
 <button id="introSkip" type="button" data-i18n="intro.skip" hidden>Skip</button>
@@ -553,12 +572,10 @@
 <header id="nav">
   <a href="#hero" class="wordmark" data-scroll><img class="gg-mark" src="img/gg-icon-bone.png" alt="">GATTILLO GLOBAL<b>.</b></a>
   <nav class="links" aria-label="Primary">
-    <a href="#partners" data-scroll data-i18n="nav.partners">Who We Work With</a>
-    <a href="#standard" data-scroll data-i18n="nav.standard">The Standard</a>
-    <a href="#approach" data-scroll data-i18n="nav.approach">How We Work</a>
-    <a href="#financing" data-scroll data-i18n="nav.financing">Financing</a>
-    <a href="#vision" data-scroll data-i18n="nav.vision">Vision</a>
+    <a href="products.html" data-i18n="nav.products">Our Products</a>
     <a href="partners.html" data-i18n="nav.ourPartners">Our Partners</a>
+    <a href="#financing" data-scroll data-i18n="nav.financing">Financing</a>
+    <a href="#approach" data-scroll data-i18n="nav.approach">How We Work</a>
     <a href="#about" data-scroll data-i18n="nav.about">Who We Are</a>
     <button class="lang-toggle" type="button" aria-label="Switch language">
       <span data-lang-opt="en">EN</span><span aria-hidden="true">/</span><span data-lang-opt="zh">中</span><span aria-hidden="true">/</span><span data-lang-opt="fr">FR</span>
@@ -571,12 +588,10 @@
   </button>
 </header>
 <div id="mobileMenu">
-  <a href="#partners" data-scroll data-i18n="nav.partners">Who We Work With</a>
-  <a href="#standard" data-scroll data-i18n="nav.standard">The Standard</a>
-  <a href="#approach" data-scroll data-i18n="nav.approach">How We Work</a>
-  <a href="#financing" data-scroll data-i18n="nav.financing">Financing</a>
-  <a href="#vision" data-scroll data-i18n="nav.vision">Vision</a>
+  <a href="products.html" data-i18n="nav.products">Our Products</a>
   <a href="partners.html" data-i18n="nav.ourPartners">Our Partners</a>
+  <a href="#financing" data-scroll data-i18n="nav.financing">Financing</a>
+  <a href="#approach" data-scroll data-i18n="nav.approach">How We Work</a>
   <a href="#about" data-scroll data-i18n="nav.about">Who We Are</a>
   <a href="contact.html" data-i18n="nav.cta">Let's Talk</a>
   <button class="lang-toggle lang-toggle-mobile" type="button" aria-label="Switch language">
@@ -798,11 +813,10 @@
     <footer>
       <a href="#hero" data-scroll><img class="f-logo" src="img/gattillo-full-lockup-bone.png" alt="Gattillo Global — We power entertainment."></a>
       <nav class="fnav" aria-label="Footer">
-        <a href="#partners" data-scroll data-i18n="nav.partners">Who We Work With</a>
-        <a href="#standard" data-scroll data-i18n="nav.standard">The Standard</a>
-        <a href="#approach" data-scroll data-i18n="nav.approach">How We Work</a>
-        <a href="#financing" data-scroll data-i18n="nav.financing">Financing</a>
+        <a href="products.html" data-i18n="nav.products">Our Products</a>
         <a href="partners.html" data-i18n="nav.ourPartners">Our Partners</a>
+        <a href="#financing" data-scroll data-i18n="nav.financing">Financing</a>
+        <a href="#approach" data-scroll data-i18n="nav.approach">How We Work</a>
         <a href="#about" data-scroll data-i18n="nav.about">Who We Are</a>
         <a href="mailto:info@gattilloglobal.com">info@gattilloglobal.com</a>
       </nav>
@@ -992,6 +1006,7 @@
       'nav.approach': `How We Work`,
       'nav.financing': `Financing`,
       'nav.vision': `Vision`,
+      'nav.products': `Our Products`,
       'nav.ourPartners': `Our Partners`,
       'nav.about': `Who We Are`,
       'nav.cta': `Let's Talk`,
@@ -1080,6 +1095,7 @@
       'nav.approach': `我们的方法`,
       'nav.financing': `融资`,
       'nav.vision': `愿景`,
+      'nav.products': `产品介绍`,
       'nav.ourPartners': `合作伙伴介绍`,
       'nav.about': `关于我们`,
       'nav.cta': `联系我们`,
@@ -1168,6 +1184,7 @@
       'nav.approach': `Notre méthode`,
       'nav.financing': `Financement`,
       'nav.vision': `Vision`,
+      'nav.products': `Nos produits`,
       'nav.ourPartners': `Nos partenaires`,
       'nav.about': `Qui nous sommes`,
       'nav.cta': `Contactez-nous`,

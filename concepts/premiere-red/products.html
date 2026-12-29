@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<script>document.documentElement.classList.remove('no-js');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Products | Gattillo Global</title>
+<meta name="description" content="Attractions and arcade games from Gattillo Global: the Flyfinity 8-seat flying theatre, British Bulldog, Champion Cut, and World Champion Soccer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230E0C0A'/><text x='50' y='73' font-family='Arial Black' font-size='62' font-weight='900' text-anchor='middle' fill='%23F8060B'>G</text></svg>">
+<style>
+  @font-face { font-family: 'Satoshi'; src: url('fonts/satoshi-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Satoshi'; src: url('fonts/satoshi-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Satoshi'; src: url('fonts/satoshi-900.woff2') format('woff2'); font-weight: 900; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'General Sans'; src: url('fonts/general-sans-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'General Sans'; src: url('fonts/general-sans-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'General Sans'; src: url('fonts/general-sans-600.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+  :root {
+    --stage: #0E0C0A;
+    --stage-deep: #0A0908;
+    --panel: #14110E;
+    --hairline: rgba(239,239,240,0.13);
+    --bone: #EFEFF0;
+    --bone-dim: rgba(239,239,240,0.6);
+    --bone-faint: rgba(239,239,240,0.34);
+    --bone-meta: rgba(239,239,240,0.55);
+    --red: #F8060B;
+    --red-hot: #F8060B;
+    --display: 'Satoshi', 'Helvetica Neue', sans-serif;
+    --body: 'General Sans', 'Helvetica Neue', sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: var(--body); background: var(--stage); color: var(--bone);
+    overflow-x: hidden; -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--red); color: var(--bone); }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 2px; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .skip {
+    position: fixed; top: 10px; left: 10px; z-index: 7000;
+    background: var(--bone); color: var(--stage); font-size: 13.5px; font-weight: 600;
+    padding: 10px 18px; border-radius: 100px;
+    transform: translateY(-200%); transition: transform 0.2s;
+  }
+  .skip:focus-visible { transform: translateY(0); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(24px, 5vw, 64px); }
+  .kicker {
+    font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
+    font-weight: 600; color: var(--red);
+    display: flex; align-items: center; gap: 14px;
+  }
+  .kicker::before { content: ''; width: 30px; height: 1px; background: var(--red); }
+  .grain {
+    position: fixed; inset: -50%; width: 200%; height: 200%;
+    pointer-events: none; z-index: 2000; opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Nav */
+  #nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px clamp(24px, 5vw, 64px);
+    transition: background 0.4s, box-shadow 0.4s, padding 0.4s;
+  }
+  #nav.scrolled {
+    background: rgba(14,12,10,0.88); backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding-top: 15px; padding-bottom: 15px;
+    box-shadow: 0 1px 0 var(--hairline);
+  }
+  .wordmark {
+    font-family: var(--display); font-weight: 900; font-size: 17px;
+    letter-spacing: 0.06em; color: var(--bone); position: relative; z-index: 1002;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .wordmark b { color: var(--red); font-weight: 900; }
+  .gg-mark { height: 22px; width: auto; display: block; flex-shrink: 0; }
+  #nav .links { display: flex; align-items: center; gap: 30px; }
+  #nav .links a:not(.cta) {
+    font-size: 13.5px; font-weight: 500; color: var(--bone-dim); position: relative;
+    letter-spacing: 0.02em; transition: color 0.3s;
+  }
+  #nav .links a:not(.cta):hover { color: var(--bone); }
+  #nav .links a:not(.cta)::after {
+    content: ''; position: absolute; left: 0; bottom: -6px; height: 1px; width: 0;
+    background: var(--red); transition: width 0.3s cubic-bezier(0.76,0,0.24,1);
+  }
+  #nav .links a:not(.cta):hover::after { width: 100%; }
+  .lang-toggle {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: none; border: 1px solid rgba(239,239,240,0.28); border-radius: 100px;
+    padding: 9px 16px; cursor: pointer; font-family: var(--body);
+    font-size: 12px; font-weight: 600; letter-spacing: 0.03em; color: var(--bone-faint);
+    transition: border-color 0.3s;
+  }
+  .lang-toggle:hover { border-color: var(--red); }
+  .lang-toggle span[data-lang-opt] { color: var(--bone-faint); transition: color 0.3s; }
+  .lang-toggle span[data-lang-opt].active { color: var(--bone); }
+  .lang-toggle-mobile { margin-top: 24px; align-self: flex-start; font-size: 14px; padding: 10px 20px; }
+  .cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 1px solid var(--red); color: var(--stage) !important;
+    background: var(--red);
+    font-weight: 500; font-size: 13.5px; letter-spacing: 0.02em;
+    padding: 11px 24px; border-radius: 100px;
+  }
+  #burger { display: none; background: none; border: none; cursor: pointer; z-index: 1002; padding: 6px; color: var(--bone); }
+  #burger svg { width: 28px; height: 28px; display: block; }
+  #burger .ico-x { display: none; }
+  body.menu-open #burger .ico-list { display: none; }
+  body.menu-open #burger .ico-x { display: block; }
+  body.menu-open #nav { z-index: 1002; background: transparent !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  #mobileMenu {
+    position: fixed; inset: 0; z-index: 1001; background: var(--stage-deep);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 0 32px; clip-path: circle(0 at calc(100% - 44px) 42px);
+    transition: clip-path 0.65s cubic-bezier(0.76,0,0.24,1); visibility: hidden;
+  }
+  body.menu-open #mobileMenu { clip-path: circle(150% at calc(100% - 44px) 42px); visibility: visible; }
+  #mobileMenu a {
+    font-family: var(--display); font-weight: 700; color: var(--bone);
+    font-size: clamp(30px, 8vw, 46px); padding: 12px 0; line-height: 1.05;
+    border-bottom: 1px solid var(--hairline);
+    opacity: 0; transform: translateY(24px); transition: opacity 0.4s, transform 0.4s;
+  }
+  body.menu-open #mobileMenu a { opacity: 1; transform: translateY(0); }
+  body.menu-open #mobileMenu a:nth-child(1) { transition-delay: 0.14s; }
+  body.menu-open #mobileMenu a:nth-child(2) { transition-delay: 0.19s; }
+  body.menu-open #mobileMenu a:nth-child(3) { transition-delay: 0.24s; }
+  body.menu-open #mobileMenu a:nth-child(4) { transition-delay: 0.29s; }
+  body.menu-open #mobileMenu a:nth-child(5) { transition-delay: 0.34s; }
+  body.menu-open #mobileMenu a:nth-child(6) { transition-delay: 0.39s; }
+  body.menu-open #mobileMenu a:nth-child(7) { transition-delay: 0.44s; }
+
+  /* Layout */
+  main { padding: clamp(150px, 18vw, 220px) 0 clamp(90px, 10vw, 140px); position: relative; }
+  main .glow {
+    position: absolute; left: -10vw; top: -10vh; pointer-events: none;
+    width: 70vw; height: 70vh;
+    background: radial-gradient(ellipse at center, rgba(248,6,11,0.09), transparent 65%);
+  }
+  .intro { max-width: 760px; position: relative; }
+  .page-title {
+    font-family: var(--display); font-weight: 900;
+    font-size: clamp(38px, 5vw, 66px); letter-spacing: -0.03em; line-height: 1.06;
+    margin-top: 28px;
+  }
+  .page-title .dot { color: var(--red); }
+  .lead { font-size: clamp(16px, 1.4vw, 19px); line-height: 1.65; color: var(--bone-dim); margin-top: 26px; max-width: 620px; }
+
+  .partner-tag {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--red); margin-bottom: 12px;
+  }
+  .partner-link {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 22px;
+    font-weight: 600; font-size: 14px; color: var(--bone);
+    border-bottom: 1px solid var(--hairline); padding-bottom: 4px;
+    transition: color 0.25s, border-color 0.25s;
+  }
+  .partner-link:hover { color: var(--red-hot); border-color: var(--red-hot); }
+  .partner-link svg { width: 13px; height: 13px; transition: transform 0.25s; }
+  .partner-link:hover svg { transform: translate(2px, -2px); }
+
+  /* Products */
+  .cat { margin-top: clamp(64px, 7vw, 104px); position: relative; scroll-margin-top: 90px; }
+  .cats { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 2vw, 28px); margin-top: clamp(44px, 5vw, 68px); position: relative; }
+  .cat-card { display: block; border: 1px solid var(--hairline); background: var(--panel); border-radius: 6px; overflow: hidden; }
+  .cat-card:hover, .cat-card[aria-current] { border-color: var(--red); }
+  .cat-pic { display: flex; align-items: center; justify-content: center; gap: 5%; aspect-ratio: 16 / 9; background: var(--stage-deep); overflow: hidden; }
+  .cat-pic .fill { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cat-pic--games { background: radial-gradient(ellipse at 50% 55%, rgba(248,6,11,0.28), transparent 70%), var(--stage-deep); }
+  .cat-pic--games img { height: 86%; width: auto; display: block; }
+  .cat-name {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: clamp(20px, 2vw, 28px); font-family: var(--display); font-weight: 900;
+    font-size: clamp(24px, 2.5vw, 34px); letter-spacing: -0.02em; line-height: 1.1;
+  }
+  .cat-name svg { width: 22px; height: 22px; flex-shrink: 0; color: var(--red); }
+  html:not(.no-js) .cat:not(.open) { display: none; }
+  @media (max-width: 640px) { .cats { grid-template-columns: 1fr; } }
+  .cat-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    border-bottom: 1px solid var(--hairline); padding-bottom: 20px; margin-bottom: clamp(24px, 2.6vw, 34px);
+  }
+  .cat-head h2 { font-family: var(--display); font-weight: 900; font-size: clamp(28px, 3.2vw, 42px); letter-spacing: -0.02em; line-height: 1.1; }
+  .cat-note { font-size: 14px; font-weight: 500; color: var(--bone-dim); }
+  .games-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2vw, 28px); }
+  .game-card, .attraction-card { border: 1px solid var(--hairline); background: var(--panel); border-radius: 6px; overflow: hidden; }
+  .game-card { display: flex; flex-direction: column; }
+  .game-shot {
+    height: clamp(360px, 34vw, 460px); padding: 32px 24px 20px;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at 50% 52%, var(--halo), transparent 68%), var(--stage-deep);
+  }
+  .game-shot img { height: 100%; width: auto; max-width: 100%; object-fit: contain; display: block; }
+  .game-text { padding: clamp(24px, 2.2vw, 32px); display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
+  .game-text .partner-link { margin-top: auto; }
+  .game-text p { margin-bottom: 22px; }
+  .game-card h3, .attraction-card h3 { font-family: var(--display); font-weight: 700; font-size: clamp(23px, 2.2vw, 29px); letter-spacing: -0.01em; line-height: 1.15; }
+  .game-card p, .attraction-card p { font-size: clamp(15px, 1.1vw, 16.5px); line-height: 1.68; color: var(--bone-dim); margin-top: 14px; max-width: 620px; }
+  .attraction-card > img { width: 100%; height: auto; display: block; }
+  .attraction-text { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(32px, 5vw, 72px); padding: clamp(28px, 3vw, 44px); align-items: start; }
+  .specs > div { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--hairline); }
+  .specs > div:first-child { padding-top: 0; }
+  .specs dt { font-size: 14.5px; color: var(--bone-dim); line-height: 1.4; }
+  .specs dd { font-family: var(--display); font-weight: 700; font-size: 19px; white-space: nowrap; }
+  .fin-line { font-size: clamp(16px, 1.3vw, 18px); line-height: 1.6; margin-top: clamp(36px, 4vw, 52px); position: relative; }
+  .fin-line a { font-weight: 600; border-bottom: 1px solid var(--red); padding-bottom: 2px; margin-left: 6px; white-space: nowrap; }
+  .fin-line a:hover { color: var(--red-hot); }
+  .note { font-size: 13px; line-height: 1.6; color: var(--bone-meta); margin-top: 28px; }
+  @media (max-width: 960px) {
+    .games-grid { grid-template-columns: 1fr; }
+    .game-card { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+    .attraction-text { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .game-card { display: flex; }
+    .game-shot { height: 380px; }
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--hairline);
+    padding: 36px clamp(24px, 5vw, 64px);
+    display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  }
+  footer .fnav { display: flex; gap: 28px; font-size: 13.5px; color: var(--bone-meta); flex-wrap: wrap; }
+  footer .fnav a { transition: color 0.25s; }
+  footer .fnav a:hover { color: var(--bone); }
+  footer .copy { font-size: 12px; letter-spacing: 0.12em; color: var(--bone-meta); }
+  footer .wordmark { font-size: 15px; }
+  footer .f-logo { display: block; height: clamp(38px, 4vw, 46px); width: auto; }
+
+  .rv { opacity: 0; transform: translateY(26px); transition: opacity 0.9s cubic-bezier(0.19,1,0.22,1), transform 0.9s cubic-bezier(0.19,1,0.22,1); }
+  .rv.in { opacity: 1; transform: translateY(0); }
+  .rv-d1 { transition-delay: 0.08s; } .rv-d2 { transition-delay: 0.16s; }
+  html.no-js .rv { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    #nav .links { display: none; }
+    #burger { display: block; }
+    footer { flex-direction: column; text-align: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    .rv { opacity: 1 !important; transform: none !important; }
+  }
+  /* Menu: keep every label on one line; use the burger when they no longer fit */
+  #nav .links a, #nav .wordmark { white-space: nowrap; flex-shrink: 0; }
+  #nav .links .lang-toggle { flex-shrink: 0; }
+  @media (max-width: 1240px) { #nav .links { gap: 20px; } }
+  @media (max-width: 1149px) {
+    #nav .links { display: none; }
+    #burger { display: block; }
+  }
+  @media (max-width: 1319px) {
+    html[lang="fr"] #nav .links { display: none; }
+    html[lang="fr"] #burger { display: block; }
+  }
+  #nav .links a[aria-current="page"] { color: var(--bone); }
+  #nav .links a[aria-current="page"]::after { width: 100%; }
+  footer .fnav { flex-wrap: wrap; }
+  @media (max-width: 900px) { footer .fnav { justify-content: center; } }
+  @media (max-height: 760px) {
+    #mobileMenu a { font-size: clamp(22px, 4.2vh, 32px); padding: 9px 0; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+
+<header id="nav">
+  <a href="index.html#hero" class="wordmark"><img class="gg-mark" src="img/gg-icon-bone.png" alt="">GATTILLO GLOBAL<b>.</b></a>
+  <nav class="links" aria-label="Primary">
+    <a href="products.html" aria-current="page" data-i18n="nav.products">Our Products</a>
+    <a href="partners.html" data-i18n="nav.ourPartners">Our Partners</a>
+    <a href="index.html#financing" data-i18n="nav.financing">Financing</a>
+    <a href="index.html#approach" data-i18n="nav.approach">How We Work</a>
+    <a href="index.html#about" data-i18n="nav.about">Who We Are</a>
+    <button class="lang-toggle" type="button" aria-label="Switch language">
+      <span data-lang-opt="en">EN</span><span aria-hidden="true">/</span><span data-lang-opt="zh">中</span><span aria-hidden="true">/</span><span data-lang-opt="fr">FR</span>
+    </button>
+    <a href="contact.html" class="cta" data-i18n="nav.cta">Let's Talk</a>
+  </nav>
+  <button id="burger" aria-label="Menu" aria-expanded="false">
+    <svg class="ico-list" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg>
+    <svg class="ico-x" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>
+  </button>
+</header>
+<div id="mobileMenu">
+  <a href="products.html" aria-current="page" data-i18n="nav.products">Our Products</a>
+  <a href="partners.html" data-i18n="nav.ourPartners">Our Partners</a>
+  <a href="index.html#financing" data-i18n="nav.financing">Financing</a>
+  <a href="index.html#approach" data-i18n="nav.approach">How We Work</a>
+  <a href="index.html#about" data-i18n="nav.about">Who We Are</a>
+  <a href="contact.html" data-i18n="nav.cta">Let's Talk</a>
+  <button class="lang-toggle lang-toggle-mobile" type="button" aria-label="Switch language">
+    <span data-lang-opt="en">EN</span><span aria-hidden="true">/</span><span data-lang-opt="zh">中</span><span aria-hidden="true">/</span><span data-lang-opt="fr">FR</span>
+  </button>
+</div>
+
+<main id="main">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="intro">
+      <div class="kicker rv" data-i18n="products.kicker">Our Products</div>
+      <h1 class="page-title rv rv-d1" data-i18n="products.h1">Attractions and games for your floor<span class="dot">.</span></h1>
+      <p class="lead rv rv-d2" data-i18n="products.lead">Choose a category to see what we offer.</p>
+    </div>
+
+    <nav class="cats" aria-label="Product categories">
+      <a class="cat-card rv" href="#attractions">
+        <span class="cat-pic"><img class="fill" src="img/attractions/flyfinity-8-seat.webp" width="1600" height="900" alt=""></span>
+        <span class="cat-name"><span data-i18n="products.attractions">Attractions</span><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"/></svg></span>
+      </a>
+      <a class="cat-card rv" href="#arcade-games">
+        <span class="cat-pic cat-pic--games"><img src="img/games/british-bulldog.webp" width="506" height="1300" alt=""><img src="img/games/champion-cut.webp" width="651" height="1300" alt=""><img src="img/games/world-champion-soccer.webp" width="604" height="1300" alt=""></span>
+        <span class="cat-name"><span data-i18n="products.games">Arcade Games</span><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"/></svg></span>
+      </a>
+    </nav>
+
+    <section id="attractions" class="cat" aria-labelledby="h-attractions">
+      <div class="cat-head rv"><h2 id="h-attractions" data-i18n="products.attractions">Attractions</h2></div>
+      <article class="attraction-card rv">
+        <img src="img/attractions/flyfinity-8-seat.webp" width="1600" height="900" alt="Flyfinity 8-seat flying theatre: a row of riders facing a dome screen inside a black and red enclosure" loading="lazy">
+        <div class="attraction-text">
+          <div>
+            <div class="partner-tag" data-i18n="products.a1.type">8-seat flying theatre</div>
+            <h3>Flyfinity</h3>
+            <p data-i18n="products.a1.p">A suspended row of eight motion seats faces a 16-ft dome screen. Feet hang free while the seats follow the film through climbs, turns, and dives, with wind, water, and lightning on cue.</p>
+            <a class="partner-link" href="contact.html" aria-label="Ask about this product: Flyfinity"><span data-i18n="products.ask">Ask about this product</span><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
+          </div>
+          <dl class="specs">
+            <div><dt data-i18n="products.a1.s1">Riders per show</dt><dd>8</dd></div>
+            <div><dt data-i18n="products.a1.s2">Riders an hour, at up to ten shows</dt><dd data-i18n="products.a1.v2">Up to 80</dd></div>
+            <div><dt data-i18n="products.a1.s3">Venue area</dt><dd data-i18n="products.a1.v3">23 × 23 ft</dd></div>
+            <div><dt data-i18n="products.a1.s4">Clear height</dt><dd data-i18n="products.a1.v4">17.4 ft</dd></div>
+          </dl>
+        </div>
+      </article>
+    </section>
+
+    <section id="arcade-games" class="cat" aria-labelledby="h-games">
+      <div class="cat-head rv"><h2 id="h-games" data-i18n="products.games">Arcade Games</h2><span class="cat-note" data-i18n="products.new">Coming in 2027</span></div>
+      <div class="games-grid">
+        <article class="game-card rv" style="--halo: rgba(60,90,200,0.5)">
+          <div class="game-shot"><img src="img/games/british-bulldog.webp" width="506" height="1300" alt="British Bulldog arcade cabinet" loading="lazy"></div>
+          <div class="game-text">
+            <div class="partner-tag" data-i18n="products.g1.type">Crane game</div>
+            <h3>British Bulldog</h3>
+            <p data-i18n="products.g1.p">A Union Jack cabinet filled with bulldog plush. Fits a 30 × 30 in footprint, with lockable prize storage in the base.</p>
+            <a class="partner-link" href="contact.html" aria-label="Ask about this product: British Bulldog"><span data-i18n="products.ask">Ask about this product</span><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
+          </div>
+        </article>
+        <article class="game-card rv rv-d1" style="--halo: rgba(248,6,11,0.45)">
+          <div class="game-shot"><img src="img/games/champion-cut.webp" width="651" height="1300" alt="Champion Cut arcade cabinet" loading="lazy"></div>
+          <div class="game-text">
+            <div class="partner-tag" data-i18n="products.g2.type">Cut-to-win prize game</div>
+            <h3>Champion Cut</h3>
+            <p data-i18n="products.g2.p">Line up the blade, cut the string, and the prize drops. A ticket dispenser is built into the cabinet.</p>
+            <a class="partner-link" href="contact.html" aria-label="Ask about this product: Champion Cut"><span data-i18n="products.ask">Ask about this product</span><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
+          </div>
+        </article>
+        <article class="game-card rv rv-d2" style="--halo: rgba(230,140,50,0.4)">
+          <div class="game-shot"><img src="img/games/world-champion-soccer.webp" width="604" height="1300" alt="World Champion Soccer arcade cabinet" loading="lazy"></div>
+          <div class="game-text">
+            <div class="partner-tag" data-i18n="products.g3.type">Crane game</div>
+            <h3>World Champion Soccer</h3>
+            <p data-i18n="products.g3.p">Stadium lights, a cheering crowd, and soccer balls to win. Same 30 × 30 in footprint and lockable prize storage.</p>
+            <a class="partner-link" href="contact.html" aria-label="Ask about this product: World Champion Soccer"><span data-i18n="products.ask">Ask about this product</span><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <p class="fin-line" data-i18n="products.financing">Flexible financing is available on every product. <a href="index.html#financing">See how financing works</a></p>
+    <p class="note" data-i18n="products.note">Images are illustrative renderings. Final product, finishes, and dimensions may differ and are confirmed per project.</p>
+  </div>
+</main>
+
+<footer>
+  <a href="index.html#hero"><img class="f-logo" src="img/gattillo-full-lockup-bone.png" alt="Gattillo Global — We power entertainment."></a>
+  <nav class="fnav" aria-label="Footer">
+    <a href="products.html" aria-current="page" data-i18n="nav.products">Our Products</a>
+    <a href="partners.html" data-i18n="nav.ourPartners">Our Partners</a>
+    <a href="index.html#financing" data-i18n="nav.financing">Financing</a>
+    <a href="index.html#approach" data-i18n="nav.approach">How We Work</a>
+    <a href="index.html#about" data-i18n="nav.about">Who We Are</a>
+    <a href="mailto:info@gattilloglobal.com">info@gattilloglobal.com</a>
+  </nav>
+  <div class="copy">© 2026 GATTILLO GLOBAL</div>
+</footer>
+
+<script>
+(function () {
+  var nav = document.getElementById('nav');
+  window.addEventListener('scroll', function () {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  var burger = document.getElementById('burger');
+  burger.addEventListener('click', function () {
+    var open = document.body.classList.toggle('menu-open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.querySelectorAll('#mobileMenu a').forEach(function (a) {
+    a.addEventListener('click', function () { document.body.classList.remove('menu-open'); });
+  });
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
+
+  /* Categories: only the chosen one is shown; the address keeps the choice (#attractions, #arcade-games) */
+  var cats = document.querySelectorAll('.cat');
+  var catCards = document.querySelectorAll('.cat-card');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function showCat(scroll) {
+    var id = location.hash.slice(1), chosen = null;
+    cats.forEach(function (c) {
+      var on = c.id === id;
+      c.classList.toggle('open', on);
+      if (on) chosen = c;
+    });
+    catCards.forEach(function (a) {
+      if (chosen && a.hash === '#' + id) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    if (chosen && scroll) chosen.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  }
+  window.addEventListener('hashchange', function () { showCat(true); });
+  catCards.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (location.hash === a.hash) showCat(true);
+      else location.hash = a.hash;
+    });
+  });
+  showCat(true);
+
+  /* ---------- i18n: English / Mandarin / French ---------- */
+  var i18n = {
+    en: {
+      'meta.title': `Our Products | Gattillo Global`,
+      'meta.desc': `Attractions and arcade games from Gattillo Global: the Flyfinity 8-seat flying theatre, British Bulldog, Champion Cut, and World Champion Soccer.`,
+      'nav.partners': 'Who We Work With',
+      'nav.standard': 'The Standard',
+      'nav.approach': 'How We Work',
+      'nav.vision': 'Vision',
+      'nav.products': 'Our Products',
+      'nav.ourPartners': 'Our Partners',
+      'nav.financing': 'Financing',
+      'nav.about': 'Who We Are',
+      'nav.cta': "Let's Talk",
+      'products.kicker': `Our Products`,
+      'products.h1': `Attractions and games for your floor<span class="dot">.</span>`,
+      'products.lead': `Choose a category to see what we offer.`,
+      'products.games': `Arcade Games`,
+      'products.attractions': `Attractions`,
+      'products.new': `Coming in 2027`,
+      'products.g1.type': `Crane game`,
+      'products.g1.p': `A Union Jack cabinet filled with bulldog plush. Fits a 30 × 30 in footprint, with lockable prize storage in the base.`,
+      'products.g2.type': `Cut-to-win prize game`,
+      'products.g2.p': `Line up the blade, cut the string, and the prize drops. A ticket dispenser is built into the cabinet.`,
+      'products.g3.type': `Crane game`,
+      'products.g3.p': `Stadium lights, a cheering crowd, and soccer balls to win. Same 30 × 30 in footprint and lockable prize storage.`,
+      'products.a1.type': `8-seat flying theatre`,
+      'products.a1.p': `A suspended row of eight motion seats faces a 16-ft dome screen. Feet hang free while the seats follow the film through climbs, turns, and dives, with wind, water, and lightning on cue.`,
+      'products.a1.s1': `Riders per show`,
+      'products.a1.s2': `Riders an hour, at up to ten shows`,
+      'products.a1.s3': `Venue area`,
+      'products.a1.s4': `Clear height`,
+      'products.a1.v2': `Up to 80`,
+      'products.a1.v3': `23 × 23 ft`,
+      'products.a1.v4': `17.4 ft`,
+      'products.ask': `Ask about this product`,
+      'products.financing': `Flexible financing is available on every product. <a href="index.html#financing">See how financing works</a>`,
+      'products.note': `Images are illustrative renderings. Final product, finishes, and dimensions may differ and are confirmed per project.`
+    },
+    zh: {
+      'meta.title': `产品介绍 | Gattillo Global`,
+      'meta.desc': `Gattillo Global 的游乐项目与街机游戏：Flyfinity 8 座飞行影院、British Bulldog、Champion Cut 与 World Champion Soccer。`,
+      'nav.partners': '我们的合作网络',
+      'nav.standard': '我们的标准',
+      'nav.approach': '我们的方法',
+      'nav.vision': '愿景',
+      'nav.products': '产品介绍',
+      'nav.ourPartners': '合作伙伴介绍',
+      'nav.financing': '融资',
+      'nav.about': '关于我们',
+      'nav.cta': '联系我们',
+      'products.kicker': `产品介绍`,
+      'products.h1': `为您的场地打造的游乐项目与游戏<span class="dot">。</span>`,
+      'products.lead': `请选择类别，查看我们的产品。`,
+      'products.games': `街机游戏`,
+      'products.attractions': `游乐项目`,
+      'products.new': `2027 年推出`,
+      'products.g1.type': `抓娃娃机`,
+      'products.g1.p': `英国国旗主题机身，内装斗牛犬毛绒玩具。占地 76 × 76 厘米，底座设有可上锁的奖品储物空间。`,
+      'products.g2.type': `剪绳赢奖游戏`,
+      'products.g2.p': `对准位置，剪断绳子，奖品落下。机身内置彩票出票机。`,
+      'products.g3.type': `抓娃娃机`,
+      'products.g3.p': `球场灯光、欢呼的观众，还有足球等您来赢。同样占地 76 × 76 厘米，并设有可上锁的奖品储物空间。`,
+      'products.a1.type': `8 座飞行影院`,
+      'products.a1.p': `八个悬挂式动感座椅面向 5 米球幕。游客双脚悬空，座椅随影片爬升、转弯、俯冲，风、水雾与闪电特效同步呈现。`,
+      'products.a1.s1': `每场人数`,
+      'products.a1.s2': `每小时最多接待人数（最多十场）`,
+      'products.a1.s3': `场地面积`,
+      'products.a1.s4': `净高`,
+      'products.a1.v2': `80`,
+      'products.a1.v3': `7 × 7 米`,
+      'products.a1.v4': `5.3 米`,
+      'products.ask': `咨询此产品`,
+      'products.financing': `所有产品均可提供灵活融资方案。<a href="index.html#financing">了解融资方式</a>`,
+      'products.note': `图片均为效果图，仅供参考。最终产品、饰面与尺寸可能有所不同，以具体项目确认为准。`
+    },
+    fr: {
+      'meta.title': `Nos produits | Gattillo Global`,
+      'meta.desc': `Attractions et jeux d'arcade de Gattillo Global : théâtre volant Flyfinity 8 places, British Bulldog, Champion Cut et World Champion Soccer.`,
+      'nav.partners': 'Nos collaborations',
+      'nav.standard': 'Notre exigence',
+      'nav.approach': 'Notre méthode',
+      'nav.vision': 'Vision',
+      'nav.products': 'Nos produits',
+      'nav.ourPartners': 'Nos partenaires',
+      'nav.financing': 'Financement',
+      'nav.about': 'Qui nous sommes',
+      'nav.cta': 'Contactez-nous',
+      'products.kicker': `Nos produits`,
+      'products.h1': `Des attractions et des jeux pour votre site<span class="dot">.</span>`,
+      'products.lead': `Choisissez une catégorie pour découvrir notre offre.`,
+      'products.games': `Jeux d'arcade`,
+      'products.attractions': `Attractions`,
+      'products.new': `Arrive en 2027`,
+      'products.g1.type': `Jeu de grue`,
+      'products.g1.p': `Une borne aux couleurs de l'Union Jack, remplie de peluches bulldog. Encombrement de 76 × 76 cm, avec rangement verrouillable pour les lots dans la base.`,
+      'products.g2.type': `Jeu de coupe à lots`,
+      'products.g2.p': `Alignez la lame, coupez la ficelle et le lot tombe. Un distributeur de tickets est intégré à la borne.`,
+      'products.g3.type': `Jeu de grue`,
+      'products.g3.p': `Les lumières du stade, la foule et des ballons de soccer à gagner. Même encombrement de 76 × 76 cm et même rangement verrouillable.`,
+      'products.a1.type': `Théâtre volant 8 places`,
+      'products.a1.p': `Une rangée suspendue de huit sièges dynamiques fait face à un écran dôme de 5 m. Les pieds dans le vide, les passagers suivent le film en montée, en virage et en piqué, avec vent, eau et éclairs synchronisés.`,
+      'products.a1.s1': `Passagers par séance`,
+      'products.a1.s2': `Passagers par heure, jusqu'à dix séances`,
+      'products.a1.s3': `Surface requise`,
+      'products.a1.s4': `Hauteur libre`,
+      'products.a1.v2': `Jusqu'à 80`,
+      'products.a1.v3': `7 × 7 m`,
+      'products.a1.v4': `5,3 m`,
+      'products.ask': `Demander des renseignements`,
+      'products.financing': `Un financement flexible est offert sur tous nos produits. <a href="index.html#financing">Voir nos options de financement</a>`,
+      'products.note': `Images de synthèse à titre indicatif. Le produit final, les finitions et les dimensions peuvent varier et sont confirmés pour chaque projet.`
+    }
+  };
+
+  var currentLang = 'en';
+  var langToggleBtns = document.querySelectorAll('.lang-toggle');
+  var metaDescEl = document.querySelector('meta[name="description"]');
+
+  function setLang(lang) {
+    if (!i18n[lang]) return;
+    currentLang = lang;
+    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : (lang === 'fr' ? 'fr' : 'en');
+    var dict = i18n[lang];
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      if (dict[key] != null) el.innerHTML = dict[key];
+    });
+    document.title = dict['meta.title'];
+    if (metaDescEl) metaDescEl.setAttribute('content', dict['meta.desc']);
+    langToggleBtns.forEach(function (btn) {
+      btn.querySelectorAll('[data-lang-opt]').forEach(function (opt) {
+        opt.classList.toggle('active', opt.getAttribute('data-lang-opt') === lang);
+      });
+    });
+    try { localStorage.setItem('gg-lang', lang); } catch (e) {}
+  }
+
+  var langOrder = ['en', 'zh', 'fr'];
+  langToggleBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var next = langOrder[(langOrder.indexOf(currentLang) + 1) % langOrder.length];
+      setLang(next);
+    });
+  });
+
+  var savedLang = 'en';
+  try {
+    var stored = localStorage.getItem('gg-lang');
+    if (langOrder.indexOf(stored) !== -1) savedLang = stored;
+  } catch (e) {}
+  setLang(savedLang);
+})();
+</script>
+</body>
+</html>
