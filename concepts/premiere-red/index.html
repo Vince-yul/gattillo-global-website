@@ -5,9 +5,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gattillo Global | We Power Entertainment</title>
-<meta name="description" content="Gattillo Global partners with rights holders and operators to put unmistakable, IP-backed experiences on the world's best floors.">
+<meta name="description" content="Gattillo Global brings games, attractions and licensed IP to the world's best floors, with rights holders, manufacturers and operators.">
 <meta property="og:title" content="Gattillo Global | We Power Entertainment">
-<meta property="og:description" content="Entertainment and amusement partnerships. Licensed IP, proven operators, deals structured to last.">
+<meta property="og:description" content="Games, attractions and licensed IP. Proven operators, deals structured to last.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230E0C0A'/><text x='50' y='73' font-family='Arial Black' font-size='62' font-weight='900' text-anchor='middle' fill='%23E8492F'>G</text></svg>">
 <style>
@@ -495,6 +495,42 @@
     50% { text-shadow: 0 0 0 rgba(232,73,47,0); }
     100% { opacity: 1; text-shadow: 0 0 0 rgba(232,73,47,0); }
   }
+  /* Tagline, then a full-screen "Coming in 2027" that shrinks to the top while the three games play */
+  #loader { --small: 0.55; overflow: hidden; }
+  @media (min-width: 760px) { #loader { --small: 0.3; } }
+  #loader .coming {
+    position: absolute; left: 50%; top: 50%; z-index: 1; white-space: nowrap;
+    font-family: var(--display); font-weight: 900; font-size: clamp(44px, 10vw, 150px); line-height: 1; letter-spacing: -0.035em;
+    color: var(--bone); opacity: 0; transform: translate(-50%, -50%) scale(0.94);
+    transition: transform 0.8s cubic-bezier(0.65,0,0.2,1), opacity 0.3s;
+  }
+  #loader .coming b { color: var(--red); font-weight: 900; }
+  #loader.bumper > span { opacity: 0; animation: none; }
+  #loader.bumper .coming { opacity: 1; transform: translate(-50%, -50%); }
+  #loader.games .coming { transform: translate(-50%, calc(-50% - 42vh)) scale(var(--small)); }
+  #introSkip {
+    position: fixed; right: clamp(16px, 3vw, 40px); bottom: clamp(16px, 3vw, 32px); z-index: 9001;
+    background: none; border: 1px solid var(--bone-faint); border-radius: 100px; color: var(--bone); cursor: pointer;
+    font: 500 14px/1 var(--body); padding: 13px 22px;
+  }
+  #introSkip[hidden] { display: none; }
+  #loader > span { transition: opacity 0.25s; }
+  #loader.games > span { opacity: 0; animation: none; }
+  #loader figure {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: clamp(14px, 2.4vh, 28px); padding-top: 10vh; opacity: 0; transition: opacity 0.45s ease;
+  }
+  #loader figure::before {
+    content: ''; position: absolute; left: 50%; top: 44%; width: min(120vw, 1000px); aspect-ratio: 1; transform: translate(-50%, -50%);
+    background: radial-gradient(closest-side, var(--halo), transparent); opacity: 0.5;
+  }
+  #loader figure img { position: relative; height: 62vh; height: 62svh; width: auto; max-width: 84vw; object-fit: contain; transform: scale(0.93); }
+  #loader figcaption {
+    position: relative; font-family: var(--display); font-weight: 900; font-size: clamp(28px, 4.4vw, 60px);
+    line-height: 1; letter-spacing: -0.03em; color: var(--bone); text-align: center; padding: 0 20px;
+  }
+  #loader figure.on { opacity: 1; }
+  #loader figure.on img { transform: none; transition: transform 1.4s cubic-bezier(0.16,1,0.3,1); }
   html.no-js #loader { display: none; }
   @media (prefers-reduced-motion: reduce) {
     #loader span { animation: none !important; opacity: 1; }
@@ -503,7 +539,13 @@
 </head>
 <body>
 
-<div id="loader" aria-hidden="true"><span>We power entertainment<span class="dot">.</span></span></div>
+<div id="loader" aria-hidden="true"><span>We power entertainment<span class="dot">.</span></span>
+  <div class="coming" data-i18n="intro.coming">Coming in <b>2027</b></div>
+  <figure style="--halo: rgba(60,90,200,0.55)"><img src="img/games/british-bulldog.webp" alt=""><figcaption>British Bulldog</figcaption></figure>
+  <figure style="--halo: rgba(232,73,47,0.5)"><img src="img/games/champion-cut.webp" alt=""><figcaption>Champion Cut</figcaption></figure>
+  <figure style="--halo: rgba(230,140,50,0.45)"><img src="img/games/world-champion-soccer.webp" alt=""><figcaption>World Champion Soccer</figcaption></figure>
+</div>
+<button id="introSkip" type="button" data-i18n="intro.skip" hidden>Skip</button>
 <a class="skip" href="#main">Skip to content</a>
 <div class="grain" aria-hidden="true"></div>
 
@@ -551,8 +593,8 @@
     <div class="wrap" style="position: relative;">
       <div class="kicker hero-kicker" data-i18n="hero.kicker">Entertainment &amp; Amusement Partnerships</div>
       <img class="hero-logo" src="img/gattillo-full-lockup-bone.png" alt="Gattillo Global — We power entertainment.">
-      <h1 class="h1" data-i18n="hero.h1">Connecting world-class IP with the people who bring entertainment to life<span class="dot">.</span></h1>
-      <p class="hero-sub" data-i18n="hero.sub">We partner with rights holders and operators to put unmistakable, IP-backed experiences on the world's best floors.</p>
+      <h1 class="h1" data-i18n="hero.h1">Bringing world-class games, attractions and IP to life<span class="dot">.</span></h1>
+      <p class="hero-sub" data-i18n="hero.sub">We put unmistakable experiences on the world's best floors, with or without a famous name on the marquee.</p>
       <div class="hero-ctas">
         <a href="#partners" class="btn-red" data-scroll><span data-i18n="hero.cta1">Who we work with</span>
           <svg viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
@@ -614,10 +656,10 @@
     <div class="rows">
       <div class="row rv">
         <div class="num" aria-hidden="true">01</div>
-        <h3 data-i18n="standard.r1.h3">IP-backed, always.</h3>
+        <h3 data-i18n="standard.r1.h3">Unmistakable, always.</h3>
         <div class="body">
-          <p data-i18n="standard.r1.p">Everything we back starts with licensed IP. Hollywood, sports, and entertainment names that are recognized before the first play.</p>
-          <span class="tagline" data-i18n="standard.r1.tag">Known before it's played</span>
+          <p data-i18n="standard.r1.p">Some of our products carry licensed IP: Hollywood, sports, and entertainment names people know before the first play. Others stand on their own. Both have to stop people on the floor.</p>
+          <span class="tagline" data-i18n="standard.r1.tag">With or without a famous name</span>
         </div>
       </div>
       <div class="row rv rv-d1">
@@ -660,7 +702,7 @@
       <div class="gate rv rv-d1">
         <div class="g-label" data-i18n="approach.g2.label">Gate 2 · With rights holders</div>
         <h3 data-i18n="approach.g2.h3">Clear the rights.</h3>
-        <p data-i18n="approach.g2.p">Every concept clears IP, licensing, and approvals before our manufacturing partners start a single line.</p>
+        <p data-i18n="approach.g2.p">When a product uses licensed IP, the rights and approvals are cleared before our manufacturing partners start a single line.</p>
       </div>
       <div class="gate rv rv-d2">
         <div class="g-label" data-i18n="approach.g3.label">Gate 3 · Before anything ships</div>
@@ -689,7 +731,7 @@
   <div class="wrap" style="position: relative; z-index: 1;">
     <div class="v-bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="kicker" data-i18n="vision.kicker">The Vision</div>
-    <p class="v-statement" id="vStatement">We're not chasing a single hit. We're building the network that makes them. The right IP, the right operators, and the right partners, brought together until the floor's next <span class="accent">unmistakable hit</span> has the Gattillo Global name behind it.</p>
+    <p class="v-statement" id="vStatement">We're not chasing a single hit. We're building the network that makes them. The right products, the right operators, and the right partners, brought together until the floor's next <span class="accent">unmistakable hit</span> has the Gattillo Global name behind it.</p>
   </div>
 </section>
 
@@ -783,16 +825,48 @@
     });
   }
   if (loader && !reduced) {
+    var TAGLINE_MS = 1300, BUMPER_MS = 1700, GAME_MS = 3000, ended = false; // 12 seconds in all
+    var skip = document.getElementById('introSkip');
+    var games = Array.prototype.slice.call(loader.querySelectorAll('figure'));
+    var seen = false;
+    try { seen = sessionStorage.getItem('gg-games') === '1' && !/[?&]intro\b/.test(location.search); } catch (e) {} // add ?intro to the address to replay
+    var endIntro = function () {
+      if (ended) return;
+      ended = true;
+      skip.remove();
+      loader.classList.add('out');
+      lightsUp();
+      setTimeout(function () { loader.remove(); }, 950);
+    };
+    var showGame = function (i) {
+      if (ended) return;
+      if (i === games.length) return endIntro();
+      loader.classList.add('games');
+      games.forEach(function (g, n) { g.classList.toggle('on', n === i); });
+      setTimeout(function () { showGame(i + 1); }, GAME_MS);
+    };
+    // any tap, scroll or key skips straight to the site
+    ['pointerdown', 'click', 'wheel', 'touchmove', 'keydown'].forEach(function (ev) {
+      window.addEventListener(ev, endIntro, { once: true, passive: true });
+    });
     requestAnimationFrame(function () {
       loader.classList.add('flash');
       setTimeout(function () {
-        loader.classList.add('out');
-        lightsUp();
-        setTimeout(function () { loader.remove(); }, 950);
-      }, 1500);
+        if (ended) return;
+        if (seen) return endIntro(); // once per visit
+        try { sessionStorage.setItem('gg-games', '1'); } catch (e) {}
+        skip.hidden = false;
+        loader.classList.add('bumper');
+        setTimeout(function () {
+          // only if the pictures are already here: never make people wait
+          var ready = games.every(function (g) { var im = g.querySelector('img'); return im.complete && im.naturalWidth > 0; });
+          if (ready) showGame(0); else endIntro();
+        }, BUMPER_MS);
+      }, TAGLINE_MS);
     });
   } else {
     if (loader) loader.remove();
+    document.getElementById('introSkip').remove();
     lightsUp();
   }
 
@@ -831,9 +905,9 @@
 
   /* ---------- Ticker ---------- */
   var tickerAttrs = {
-    en: ['Unmistakable', 'Distinctive', 'IP-Backed', 'Sophisticated', 'Quality-Obsessed', 'Performance-Proven', 'Asset-Minded'],
-    zh: ['独具辨识度', '与众不同', '知识产权背书', '精工细作', '品质至上', '实绩为证', '资产思维'],
-    fr: ['Incontournable', 'Distinctif', 'Adossé à des licences', 'Sophistiqué', 'Obsédé par la qualité', 'Performance prouvée', 'Esprit patrimonial']
+    en: ['Unmistakable', 'Distinctive', 'Licensed & Original', 'Sophisticated', 'Quality-Obsessed', 'Performance-Proven', 'Asset-Minded'],
+    zh: ['独具辨识度', '与众不同', '授权与原创', '精工细作', '品质至上', '实绩为证', '资产思维'],
+    fr: ['Incontournable', 'Distinctif', 'Sous licence et original', 'Sophistiqué', 'Obsédé par la qualité', 'Performance prouvée', 'Esprit patrimonial']
   };
   var track = document.getElementById('tickerTrack');
   function buildTicker(lang) {
@@ -909,8 +983,10 @@
   /* ---------- i18n: English / Mandarin ---------- */
   var i18n = {
     en: {
+      'intro.coming': `Coming in <b>2027</b>`,
+      'intro.skip': `Skip`,
       'meta.title': `Gattillo Global | We Power Entertainment`,
-      'meta.desc': `Gattillo Global partners with rights holders and operators to put unmistakable, IP-backed experiences on the world's best floors.`,
+      'meta.desc': `Gattillo Global brings games, attractions and licensed IP to the world's best floors, with rights holders, manufacturers and operators.`,
       'nav.partners': `Who We Work With`,
       'nav.standard': `The Standard`,
       'nav.approach': `How We Work`,
@@ -921,8 +997,8 @@
       'nav.cta': `Let's Talk`,
       'nav.mmfoot': `Entertainment &amp; Amusement`,
       'hero.kicker': `Entertainment &amp; Amusement Partnerships`,
-      'hero.h1': `Connecting world-class IP with the people who bring entertainment to life<span class="dot">.</span>`,
-      'hero.sub': `We partner with rights holders and operators to put unmistakable, IP-backed experiences on the world's best floors.`,
+      'hero.h1': `Bringing world-class games, attractions and IP to life<span class="dot">.</span>`,
+      'hero.sub': `We put unmistakable experiences on the world's best floors, with or without a famous name on the marquee.`,
       'hero.cta1': `Who we work with`,
       'hero.cta2': `Talk to us`,
       'partners.kicker': `Who We Work With`,
@@ -943,9 +1019,9 @@
       'standard.kicker': `The Standard`,
       'standard.h2': `What every partnership must be.`,
       'standard.intro': `Three tests a deal has to pass before it carries the Gattillo Global name.`,
-      'standard.r1.h3': `IP-backed, always.`,
-      'standard.r1.p': `Everything we back starts with licensed IP. Hollywood, sports, and entertainment names that are recognized before the first play.`,
-      'standard.r1.tag': `Known before it's played`,
+      'standard.r1.h3': `Unmistakable, always.`,
+      'standard.r1.p': `Some of our products carry licensed IP: Hollywood, sports, and entertainment names people know before the first play. Others stand on their own. Both have to stop people on the floor.`,
+      'standard.r1.tag': `With or without a famous name`,
       'standard.r2.h3': `Performance-proven.`,
       'standard.r2.p': `Success is measured one way: players play, operators profit. We hold every partner to a standard that protects the name on the marquee.`,
       'standard.r2.tag': `Players play, operators profit`,
@@ -960,7 +1036,7 @@
       'approach.g1.p': `We validate with the operators who'll put an experience on their floor before anything is designed. What they need, what they'll pay, and what's already been tried.`,
       'approach.g2.label': `Gate 2 · With rights holders`,
       'approach.g2.h3': `Clear the rights.`,
-      'approach.g2.p': `Every concept clears IP, licensing, and approvals before our manufacturing partners start a single line.`,
+      'approach.g2.p': `When a product uses licensed IP, the rights and approvals are cleared before our manufacturing partners start a single line.`,
       'approach.g3.label': `Gate 3 · Before anything ships`,
       'approach.g3.h3': `Structure the deal.`,
       'approach.g3.p': `Landed costs are covered and the economics work for every party before anything leaves the factory. No exceptions.`,
@@ -968,7 +1044,7 @@
       'financing.h2': `Capital shouldn't slow down a good deal.`,
       'financing.intro': `Gattillo Global has partnered with leading financing providers to offer flexible financing on every product we bring to market, so operators and distributors can put a proven experience on the floor now and pay as it earns.`,
       'vision.kicker': `The Vision`,
-      'vision.statement': `We're not chasing a single hit. We're building the network that makes them. The right IP, the right operators, and the right partners, brought together until the floor's next <span class="accent">unmistakable hit</span> has the Gattillo Global name behind it.`,
+      'vision.statement': `We're not chasing a single hit. We're building the network that makes them. The right products, the right operators, and the right partners, brought together until the floor's next <span class="accent">unmistakable hit</span> has the Gattillo Global name behind it.`,
       'about.kicker': `Who We Are`,
       'about.h2': `We've worked every side of the floor.`,
       'about.intro': `Gattillo Global is led by a team with decades of experience in themed entertainment and amusement, across every part of the business: building it, running it, and paying for it. When you buy a game or an attraction from us, you're dealing with people who know what it takes to make it earn.`,
@@ -995,8 +1071,10 @@
       'contact.cta': `Get in touch`
     },
     zh: {
+      'intro.coming': `<b>2027</b> 年登场`,
+      'intro.skip': `跳过`,
       'meta.title': `Gattillo Global | 我们驱动娱乐产业`,
-      'meta.desc': `Gattillo Global 携手版权方与运营商，将独具辨识度、拥有知识产权背书的体验带入全球顶尖场所。`,
+      'meta.desc': `Gattillo Global 携手版权方、制造商与运营商，将游戏设备、游乐项目与授权IP带入全球顶尖场所。`,
       'nav.partners': `我们的合作网络`,
       'nav.standard': `我们的标准`,
       'nav.approach': `我们的方法`,
@@ -1007,8 +1085,8 @@
       'nav.cta': `联系我们`,
       'nav.mmfoot': `娱乐与游艺`,
       'hero.kicker': `娱乐与游艺合作伙伴`,
-      'hero.h1': `连接世界顶尖IP，携手真正缔造娱乐体验的伙伴<span class="dot">。</span>`,
-      'hero.sub': `我们携手版权方与运营商，将独具特色、拥有知识产权背书的娱乐体验带入全球顶尖场所。`,
+      'hero.h1': `连接游戏设备、游乐项目与IP，携手真正缔造娱乐体验的伙伴<span class="dot">。</span>`,
+      'hero.sub': `无论是否拥有知名IP，我们都将独具辨识度的娱乐体验带入全球顶尖场所。`,
       'hero.cta1': `我们的合作伙伴`,
       'hero.cta2': `联系我们`,
       'partners.kicker': `合作伙伴`,
@@ -1029,9 +1107,9 @@
       'standard.kicker': `我们的标准`,
       'standard.h2': `每一次合作都必须达到的标准。`,
       'standard.intro': `任何交易，必须通过以下三项考验，才能冠以 Gattillo Global 之名。`,
-      'standard.r1.h3': `始终以知识产权为基础。`,
-      'standard.r1.p': `我们支持的一切都始于经过授权的知识产权——那些在第一次体验之前就已被广泛认可的好莱坞、体育与娱乐品牌。`,
-      'standard.r1.tag': `未玩先知名`,
+      'standard.r1.h3': `始终独具辨识度。`,
+      'standard.r1.p': `我们的部分产品拥有授权IP：在第一次体验之前就已广为人知的好莱坞、体育与娱乐品牌。另一些产品则凭自身实力立足。两者都必须能让人在场地中驻足。`,
+      'standard.r1.tag': `有无知名IP皆可`,
       'standard.r2.h3': `业绩说话。`,
       'standard.r2.p': `成功只有一种衡量方式：玩家愿意玩，运营商能盈利。我们以此标准要求每一位合作伙伴，守护招牌上的名字。`,
       'standard.r2.tag': `玩家参与，运营盈利`,
@@ -1046,7 +1124,7 @@
       'approach.g1.p': `在设计开始之前，我们先与将把体验项目投放到场地的运营商进行验证——了解他们的需求、预算，以及此前已经尝试过的方案。`,
       'approach.g2.label': `第二关 · 携手版权方`,
       'approach.g2.h3': `厘清版权。`,
-      'approach.g2.p': `在我们的制造合作伙伴启动生产线之前，每一个创意都必须完成知识产权、授权与审批流程。`,
+      'approach.g2.p': `凡使用授权IP的产品，都必须在我们的制造合作伙伴启动生产线之前完成授权与审批流程。`,
       'approach.g3.label': `第三关 · 出货之前`,
       'approach.g3.h3': `搭建交易架构。`,
       'approach.g3.p': `在任何产品离开工厂之前，到岸成本必须覆盖，且经济效益对各方都成立——没有例外。`,
@@ -1054,7 +1132,7 @@
       'financing.h2': `资金，不该拖慢一笔好交易。`,
       'financing.intro': `Gattillo Global 携手业内领先的融资机构，为我们推向市场的每一款产品提供灵活融资方案，让运营商与经销商能够即刻将成熟体验搬上场地，边经营边偿还。`,
       'vision.kicker': `愿景`,
-      'vision.statement': `我们追求的不是一次性的爆款，而是打造能持续孕育爆款的网络。正确的知识产权、正确的运营商与正确的合作伙伴汇聚一堂，直到市场上出现下一个<span class="accent">令人无法忽视的爆款</span>——而它的背后，写着 Gattillo Global 的名字。`,
+      'vision.statement': `我们追求的不是一次性的爆款，而是打造能持续孕育爆款的网络。正确的产品、正确的运营商与正确的合作伙伴汇聚一堂，直到市场上出现下一个<span class="accent">令人无法忽视的爆款</span>——而它的背后，写着 Gattillo Global 的名字。`,
       'about.kicker': `关于我们`,
       'about.h2': `娱乐行业的每一个环节，我们都亲身经历过。`,
       'about.intro': `Gattillo Global 由一支在主题娱乐与游艺行业拥有数十年经验的团队领导，经验涵盖业务的每一个环节：建造、运营与融资。当您向我们采购游戏机或娱乐设施时，您面对的是真正懂得如何让设备盈利的人。`,
@@ -1081,8 +1159,10 @@
       'contact.cta': `联系我们`
     },
     fr: {
+      'intro.coming': `À venir en <b>2027</b>`,
+      'intro.skip': `Passer`,
       'meta.title': `Gattillo Global | Nous propulsons le divertissement`,
-      'meta.desc': `Gattillo Global s'associe à des ayants droit et des exploitants pour proposer des expériences incontournables, adossées à des licences, dans les meilleurs espaces au monde.`,
+      'meta.desc': `Gattillo Global propose des jeux, des attractions et des licences dans les meilleurs espaces au monde, avec des ayants droit, des fabricants et des exploitants.`,
       'nav.partners': `Nos collaborations`,
       'nav.standard': `Notre exigence`,
       'nav.approach': `Notre méthode`,
@@ -1093,8 +1173,8 @@
       'nav.cta': `Contactez-nous`,
       'nav.mmfoot': `Divertissement &amp; Loisirs`,
       'hero.kicker': `Partenariats Divertissement &amp; Loisirs`,
-      'hero.h1': `Nous relions des licences d'exception aux acteurs qui donnent vie au divertissement<span class="dot">.</span>`,
-      'hero.sub': `Nous nous associons à des ayants droit et des exploitants pour proposer des expériences incontournables, adossées à des licences, dans les meilleurs espaces au monde.`,
+      'hero.h1': `Nous relions jeux, attractions et licences à ceux qui donnent vie au divertissement<span class="dot">.</span>`,
+      'hero.sub': `Nous proposons des expériences incontournables dans les meilleurs espaces au monde, avec ou sans nom célèbre sur l'enseigne.`,
       'hero.cta1': `Nos partenaires`,
       'hero.cta2': `Parlons-en`,
       'partners.kicker': `Nos partenaires`,
@@ -1115,9 +1195,9 @@
       'standard.kicker': `Notre exigence`,
       'standard.h2': `Ce que doit être chaque partenariat.`,
       'standard.intro': `Trois épreuves qu'un accord doit franchir avant de porter le nom Gattillo Global.`,
-      'standard.r1.h3': `Toujours adossé à une licence.`,
-      'standard.r1.p': `Tout ce que nous soutenons repose sur une propriété intellectuelle sous licence. Des noms d'Hollywood, du sport et du divertissement reconnus avant même la première utilisation.`,
-      'standard.r1.tag': `Connu avant d'être joué`,
+      'standard.r1.h3': `Toujours incontournable.`,
+      'standard.r1.p': `Certains de nos produits portent une licence : des noms d'Hollywood, du sport et du divertissement connus avant même la première partie. D'autres s'imposent par eux-mêmes. Tous doivent arrêter les gens sur leur passage.`,
+      'standard.r1.tag': `Avec ou sans nom célèbre`,
       'standard.r2.h3': `La performance fait foi.`,
       'standard.r2.p': `Le succès se mesure d'une seule façon : les joueurs jouent, les exploitants gagnent de l'argent. Nous appliquons cette exigence à chaque partenaire, pour protéger le nom sur l'enseigne.`,
       'standard.r2.tag': `Les joueurs jouent, les exploitants gagnent`,
@@ -1132,7 +1212,7 @@
       'approach.g1.p': `Nous validons auprès des exploitants qui accueilleront l'expérience avant même sa conception. Leurs besoins, leur budget, et ce qui a déjà été tenté.`,
       'approach.g2.label': `Étape 2 · Avec les ayants droit`,
       'approach.g2.h3': `Clarifier les droits.`,
-      'approach.g2.p': `Chaque concept passe par la propriété intellectuelle, les licences et les validations avant que nos partenaires de fabrication ne lancent la moindre ligne de production.`,
+      'approach.g2.p': `Lorsqu'un produit utilise une licence, les droits et les validations sont obtenus avant que nos partenaires de fabrication ne lancent la moindre ligne de production.`,
       'approach.g3.label': `Étape 3 · Avant toute expédition`,
       'approach.g3.h3': `Structurer l'accord.`,
       'approach.g3.p': `Les coûts rendus sont couverts et l'équation économique fonctionne pour chaque partie avant qu'un produit ne quitte l'usine. Sans exception.`,
@@ -1140,7 +1220,7 @@
       'financing.h2': `Le financement ne doit jamais freiner un bon accord.`,
       'financing.intro': `Gattillo Global s'est associé à des partenaires de financement de premier plan pour proposer des solutions de financement flexibles sur chaque produit que nous mettons sur le marché, afin que les exploitants et distributeurs puissent installer dès maintenant une expérience éprouvée sur leur site, et la financer au fil de son exploitation.`,
       'vision.kicker': `La vision`,
-      'vision.statement': `Nous ne courons pas après un succès isolé. Nous construisons le réseau qui les produit. Les bonnes licences, les bons exploitants et les bons partenaires, réunis jusqu'à ce que le prochain <span class="accent">succès incontournable</span> du secteur porte le nom Gattillo Global.`,
+      'vision.statement': `Nous ne courons pas après un succès isolé. Nous construisons le réseau qui les produit. Les bons produits, les bons exploitants et les bons partenaires, réunis jusqu'à ce que le prochain <span class="accent">succès incontournable</span> du secteur porte le nom Gattillo Global.`,
       'about.kicker': `Qui nous sommes`,
       'about.h2': `Nous avons connu chaque côté du métier.`,
       'about.intro': `Gattillo Global est dirigé par une équipe forte de plusieurs décennies d'expérience dans le divertissement thématique et les loisirs, dans tous les aspects du métier : construire, exploiter et financer. Quand vous achetez un jeu ou une attraction chez nous, vous traitez avec des gens qui savent ce qu'il faut pour le rendre rentable.`,
